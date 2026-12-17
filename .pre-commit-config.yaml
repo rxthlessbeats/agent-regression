@@ -1,0 +1,25 @@
+repos:
+  - repo: local
+    hooks:
+      - id: uv-lock
+        name: Check uv.lock
+        entry: uv lock --check
+        language: system
+        pass_filenames: false
+        files: ^(pyproject\.toml|uv\.lock)$
+      - id: ruff
+        name: Ruff lint
+        entry: uv run --locked ruff check --fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: Ruff format
+        entry: uv run --locked ruff format
+        language: system
+        types_or: [python, pyi]
+      - id: pytest
+        name: Offline CLI tests
+        entry: uv run --locked pytest -q
+        language: system
+        pass_filenames: false
+        files: ^(src|tests|examples)/|^(pyproject\.toml|uv\.lock)$

@@ -1,0 +1,6 @@
+name: new
+protocol: stdio-jsonl-v1
+command: ["python", "../arithmetic.py", "new"]
+model: offline
+tools: ["addition"]
+budget: {model_calls: 0}

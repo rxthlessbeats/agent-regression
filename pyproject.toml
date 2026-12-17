@@ -1,0 +1,51 @@
+[project]
+name = "agent-regression"
+version = "0.1.0"
+description = "Evaluate and compare local agents over a JSON Lines protocol"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "pydantic>=2.10,<3",
+    "PyYAML>=6.0.2,<7",
+]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+agent-regression = "agent_regression.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+source-include = [
+    "examples/**",
+    "tests/**",
+    "BENCHMARKS.md",
+    "CONTRIBUTING.md",
+    "GLOSSARY.md",
+    "SECURITY.md",
+    "uv.lock",
+    ".pre-commit-config.yaml",
+    ".python-version",
+]
+source-exclude = ["__pycache__", "*.pyc", "*.local.yaml", ".env*"]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4",
+    "pytest>=8.3",
+    "ruff>=0.11",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
